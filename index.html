@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OverDrafter — The simplest way to get great parts fast.</title>
+<meta name="description" content="Multiple quotes in minutes from a global network of trusted shops. CNC, sheet metal, weldments, and other fabrication." />
+
+<!-- Prototype font analogs per docs/DESIGN.md.
+     Production swaps: IBM Plex Sans → Söhne Buch, IBM Plex Mono → Lab Mono. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+
+<style>
+:root {
+  --bg:        #F2EFE8;
+  --bg-dark:   #040814;
+  --text:      #1C1B19;
+  --muted:     #6B665C;
+  --hairline:  #D8D2C4;
+  --accent:    #C2410C;
+  --font-body: "IBM Plex Sans", "Söhne", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Lab Mono", ui-monospace, "Menlo", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* SEO/a11y headings — visually hidden but in DOM */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* Each mockup is a full-bleed section image. Stacks vertically.
+   The variant PNGs are 1659x948 — they scale fluidly to viewport width. */
+.section-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+.section-img.dark { background: var(--bg-dark); }
+
+/* Section 4 placeholder note (TODO-025) */
+.placeholder-note {
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  padding: 12px 48px;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  text-align: center;
+}
+
+/* Footer (no mockup — straightforward HTML) */
+.footer {
+  border-top: 1px solid var(--hairline);
+  background: var(--bg);
+  padding: 32px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.footer .wordmark {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.footer-links {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.footer-links a:hover { color: var(--text); }
+
+@media (max-width: 768px) {
+  .footer { flex-direction: column; align-items: flex-start; padding: 24px 24px; }
+  .placeholder-note { padding: 12px 24px; }
+}
+
+/* Preview banner (visible while we're in design-comp mode) */
+.preview-banner {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  z-index: 100;
+  background: var(--bg-dark);
+  color: #F5F1E8;
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--hairline);
+  pointer-events: none;
+}
+@media print { .preview-banner { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- SEO / a11y headings — in the DOM but visually hidden, since the mockup PNGs
+     contain all visible text baked in. The React port will replace this with
+     real semantic HTML for each section. -->
+<h1 class="sr-only">OverDrafter — The simplest way to get great parts fast.</h1>
+<p class="sr-only">Multiple quotes in minutes from a global network of trusted shops. We quote CNC machining, sheet metal, weldments, and other fabrication. Drop your CAD, receive multiple quotes side-by-side, pick the vendor that fits.</p>
+
+<!-- ============ SECTION 1 — HERO (variant-R4-v2) ============ -->
+<img class="section-img dark"
+     src="variant-R4-v2.png"
+     alt="OverDrafter hero. Headline: The simplest way to get great parts fast. Subhead: Multiple quotes in minutes from a global network of trusted shops. CTA: Get Quote. Animated wireframe globe with arcs from US origins to global endpoints."
+     width="1659" height="948" />
+
+<!-- ============ SECTION 2 — HOW IT WORKS (variant-B1-v2) ============ -->
+<h2 class="sr-only">How it works</h2>
+<img class="section-img"
+     src="variant-B1-v2.png"
+     alt="How it works in five steps. 01 UPLOAD: Drop your CAD (STEP, IGES, STL, X_T, drawings). 02 EXTRACT DATA: We read your part, dimensions and features parsed automatically. 03 SUBMIT RFQS: Routed to instant quoters across processes. 04 RECEIVE QUOTES: Multiple options, side-by-side, in minutes. 05 SELECT VENDOR: Pick the one that fits — spec-sheet comparison."
+     width="1659" height="948" />
+
+<!-- ============ SECTION 3 — SERVICES (variant-B2-services) ============ -->
+<h2 class="sr-only">What you can quote</h2>
+<img class="section-img"
+     src="variant-B2-services.png"
+     alt="What you can quote: four services. CNC MACHINING — milling, turning, 5-axis, prototypes through low-volume production. SHEET METAL — laser, waterjet, bend, form, up to 0.25 inch mild steel and 0.125 inch stainless, powder coat available. WELDMENTS — TIG, MIG, fixtured assemblies, carbon, stainless, aluminum, inspected weldments per print. OTHER FABRICATION — additive, casting, finishing — tell us what you need, we will route it."
+     width="1659" height="948" />
+
+<!-- ============ SECTION 4 — WHAT YOU'LL SEE (variant-R3-v2, placeholder) ============
+     PLACEHOLDER (TODO-025): per founder feedback 2026-05-05, this section is
+     "completely detached from what we're building." Accepted as ship-now, to be
+     rebuilt against the real part-workspace once it stabilizes against docs/DESIGN.md.
+-->
+<h2 class="sr-only">An honest workspace, filenames as the hero</h2>
+<img class="section-img"
+     src="variant-R3-v2.png"
+     alt="OverDrafter part workspace mockup. Filename hero (bracket-housing-rev3.STEP), parts list rail, drawing preview and 3D viewer, MATERIAL/TOLERANCE/FINISH/LEAD/QUANTITY/CERTS cells, quote spec-sheet columns at the bottom showing three side-by-side shop quotes."
+     width="1659" height="948" />
+<div class="placeholder-note">PLACEHOLDER · SECTION REBUILD TRACKED AS TODO-025</div>
+
+<!-- ============ SECTION 5 — FAQ (variant-B3-faq) ============ -->
+<h2 class="sr-only">Frequently asked</h2>
+<img class="section-img"
+     src="variant-B3-faq.png"
+     alt="Frequently asked questions. Q1: How fast are quotes really? Minutes for parts the instant quoters can handle, twenty-four to forty-eight hours for parts that need manual review. Q2: What CAD formats do you accept? STEP, IGES, STL, X_T, and PDF drawings, plus native SolidWorks, Fusion 360, and Onshape exports. Q3: Where do parts get made? A vetted network of shops across the United States, China, Mexico, and Europe. Q4: What about IP and NDAs? Standard mutual NDA available before upload, files are not shared with shops you don't select. Q5: What if my part can't be instant-quoted? Routed to manual review, you'll see a Manual review in progress status and receive a quote within twenty-four to forty-eight hours."
+     width="1659" height="948" />
+
+<!-- ============ SECTION 6 — CLOSING CTA (variant-B4-v3) ============ -->
+<h2 class="sr-only">Get started</h2>
+<img class="section-img"
+     src="variant-B4-v3.png"
+     alt="Closing CTA. Drop a part. See quotes in minutes. Upload your CAD. We compare every quote on price, lead time, and vendor confidence. You pick the one that fits. Big GET QUOTE button. Save to account to track progress. Right side: sample quote scatter chart with PRICE by LEAD TIME, eight quote dots across six shops, one selected dot in oxidized red labeled SELECTED, SHOP B, 10 DAY, $720."
+     width="1659" height="948" />
+
+<!-- ============ FOOTER (no mockup — minimal HTML) ============ -->
+<footer class="footer" role="contentinfo">
+  <div class="wordmark">overdrafter</div>
+  <div class="footer-links">
+    <a href="mailto:hello@overdrafter.com">HELLO@OVERDRAFTER.COM</a>
+    <a href="#">TERMS</a>
+    <a href="#">PRIVACY</a>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<div class="preview-banner" aria-hidden="true">DESIGN COMP · LOCAL PREVIEW</div>
+
+</body>
+</html>
